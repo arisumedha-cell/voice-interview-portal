@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Interview Portal</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding:20px; max-width:900px; margin:auto; }
+    .card { border:1px solid #ddd; border-radius:8px; padding:18px; margin-bottom:12px; }
+    .btn { background:#0066ff; color:#fff; padding:10px 14px; border-radius:6px; text-decoration:none; display:inline-block; }
+    .muted { color:#666; font-size:0.95rem; }
+    audio { width:100%; margin-top:8px; }
+    pre { background:#f7f7f7; padding:10px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h1>Interview Portal</h1>
+  <div class="card">
+    <p class="muted">Step 1 — Enter payment reference (from Stripe checkout or your payment receipt). Example: <code>cs_test_a1b2c3</code> or <code>PAID-20251114-XYZ</code></p>
+    <label>Payment Reference<br/>
+      <input id="paymentRef" style="width:100%; padding:8px; margin-top:6px;" placeholder="Enter payment reference" />
+    </label>
+    <p style="margin-top:10px;">
+      <a id="startBtn" class="btn" href="#" onclick="startSession()">Start Interview</a>
+      <span id="status" style="margin-left:12px;" class="muted"></span>
+    </p>
+  </div>
+
+  <div id="interviewArea" style="display:none;">
+    <div class="card">
+      <h3>Live Interview</h3>
+      <p class="muted">Microphone active. Speak naturally. When finished, press <em>End Interview</em>.</p>
+      <audio id="remoteAudio" autoplay></audio>
+      <div style="margin-top:12px;">
+        <button onclick="endInterview()" class="btn" style="background:#f33">End Interview</button>
+      </div>
+      <pre id="transcript"></pre>
+    </div>
+  </div>
+
+  <script src="/client.js"></script>
+</body>
+</html>
